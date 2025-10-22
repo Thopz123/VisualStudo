@@ -1,39 +1,26 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="no">
 <head>
-    <title>Innsendte meldinger</title>
-    <style>
-        table {
-            border-collapse: collapse;
-            width: 100%;
-        }
-        th, td {
-            border: 1px solid #333;
-            padding: 8px;
-            text-align: left;
-        }
-        th {
-            background-color: #eee;
-        }
-    </style>
+    <meta charset="utf-8">
+    <title>Innsendte skjema</title>
 </head>
 <body>
-    <h1>Innsendte meldinger</h1>
-    <table>
+    <h1>Innsendte kontakter</h1>
+    <table border="1" cellpadding="6">
         <tr>
-            <th>Dato/Tid</th>
+            <th>Dato</th>
             <th>E-post</th>
             <th>Tittel</th>
             <th>Tema</th>
             <th>Melding</th>
         </tr>
-        {% for row in submissions %}
+        {% for c in contacts %}
         <tr>
-            <td>{{ row.datetime }}</td>
-            <td>{{ row.email }}</td>
-            <td>{{ row.title }}</td>
-            <td>{{ row.theme }}</td>
-            <td>{{ row.message }}</td>
+            <td>{{ c.date.strftime("%d.%m.%Y %H:%M") }}</td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.title }}</td>
+            <td>{{ c.theme }}</td>
+            <td>{{ c.message }}</td>
         </tr>
         {% endfor %}
     </table>

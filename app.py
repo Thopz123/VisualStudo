@@ -1,20 +1,38 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, redirect, url_for
 from flask_wtf import FlaskForm
 from wtforms import StringField, TextAreaField, SelectField, EmailField
 from wtforms.validators import DataRequired, Email
+from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'superhemmelig'  # Kreves for CSRF-beskyttelse
+app.config['SECRET_KEY'] = 'superhemmelig'
+
+# Bruk SQLite som lokal database
+# (Bytt senere til SQL Server med f.eks.:
+#  'mssql+pyodbc://bruker:pass@server/database?driver=ODBC+Driver+17+for+SQL+Server')
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///contacts.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+db = SQLAlchemy(app)
+
+# --- Database-modell ---
+class Contact(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    email = db.Column(db.String(120), nullable=False)
+    title = db.Column(db.String(120), nullable=False)
+    theme = db.Column(db.String(50), nullable=False)
+    message = db.Column(db.Text, nullable=False)
+    date = db.Column(db.DateTime, default=datetime.now)
 
 # --- WTForms skjema ---
 class ContactForm(FlaskForm):
     email = EmailField('E-post', validators=[DataRequired(), Email()])
     title = StringField('Tittel', validators=[DataRequired()])
     theme = SelectField('Tema', choices=[
-        ('Teknisk support','Teknisk support'),
-        ('Salg','Salg'),
-        ('Annen henvendelse','Annen henvendelse')
+        ('Teknisk support', 'Teknisk support'),
+        ('Salg', 'Salg'),
+        ('Annen henvendelse', 'Annen henvendelse')
     ])
     message = TextAreaField('Melding', validators=[DataRequired()])
 
@@ -27,19 +45,24 @@ def home():
 def contact():
     form = ContactForm()
     if form.validate_on_submit():
-        # Lagre i fil med dato og tid
-        with open("submissions.txt", "a", encoding="utf-8") as f:
-            f.write(f"{datetime.now()} | {form.email.data} | {form.title.data} | {form.theme.data} | {form.message.data}\n")
+        new_contact = Contact(
+            email=form.email.data,
+            title=form.title.data,
+            theme=form.theme.data,
+            message=form.message.data
+        )
+        db.session.add(new_contact)
+        db.session.commit()
         return render_template('thankyou.html', title=form.title.data)
     return render_template('contact.html', form=form)
 
-# --- Submissions-filruting (valgfritt) ---
 @app.route('/submissions')
 def submissions():
-    with open("submissions.txt", "r", encoding="utf-8") as f:
-        data = f.read()
-    return "<pre>" + data + "</pre>"
+    contacts = Contact.query.order_by(Contact.date.desc()).all()
+    return render_template('submissions.html', contacts=contacts)
 
 # --- Kjør app ---
 if __name__ == "__main__":
+    with app.app_context():
+        db.create_all()
     app.run(debug=True)
