@@ -2,7 +2,7 @@
 <html lang="no">
 <head>
     <meta charset="utf-8">
-    <title>Innsendte skjema</title>
+    <title>Innsendte kontakter</title>
 </head>
 <body>
     <h1>Innsendte kontakter</h1>
@@ -13,6 +13,7 @@
             <th>Tittel</th>
             <th>Tema</th>
             <th>Melding</th>
+            <th>Status</th>
         </tr>
         {% for c in contacts %}
         <tr>
@@ -21,6 +22,15 @@
             <td>{{ c.title }}</td>
             <td>{{ c.theme }}</td>
             <td>{{ c.message }}</td>
+            <td>
+                <form action="{{ url_for('update_status', id=c.id) }}" method="post">
+                    <select name="status" onchange="this.form.submit()">
+                        <option value="Åpen" {% if c.status == 'Åpen' %}selected{% endif %}>Åpen</option>
+                        <option value="Behandles" {% if c.status == 'Behandles' %}selected{% endif %}>Behandles</option>
+                        <option value="Avsluttet" {% if c.status == 'Avsluttet' %}selected{% endif %}>Avsluttet</option>
+                    </select>
+                </form>
+            </td>
         </tr>
         {% endfor %}
     </table>

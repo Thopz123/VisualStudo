@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect, url_for
+from flask import Flask, render_template, redirect, url_for, request
 from flask_wtf import FlaskForm
 from wtforms import StringField, TextAreaField, SelectField, EmailField
 from wtforms.validators import DataRequired, Email
@@ -9,8 +9,6 @@ app = Flask(__name__)
 app.config['SECRET_KEY'] = 'superhemmelig'
 
 # Bruk SQLite som lokal database
-# (Bytt senere til SQL Server med f.eks.:
-#  'mssql+pyodbc://bruker:pass@server/database?driver=ODBC+Driver+17+for+SQL+Server')
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///contacts.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
@@ -24,6 +22,7 @@ class Contact(db.Model):
     theme = db.Column(db.String(50), nullable=False)
     message = db.Column(db.Text, nullable=False)
     date = db.Column(db.DateTime, default=datetime.now)
+    status = db.Column(db.String(20), default="Åpen")  # Statusfelt
 
 # --- WTForms skjema ---
 class ContactForm(FlaskForm):
@@ -61,8 +60,18 @@ def submissions():
     contacts = Contact.query.order_by(Contact.date.desc()).all()
     return render_template('submissions.html', contacts=contacts)
 
+# --- Rute for å oppdatere status ---
+@app.route('/update_status/<int:id>', methods=['POST'])
+def update_status(id):
+    contact = Contact.query.get_or_404(id)
+    new_status = request.form.get('status')
+    if new_status:
+        contact.status = new_status
+        db.session.commit()
+    return redirect(url_for('submissions'))
+
 # --- Kjør app ---
 if __name__ == "__main__":
     with app.app_context():
-        db.create_all()
+        db.create_all()  # Lager databasen med statusfelt
     app.run(debug=True)
