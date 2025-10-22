@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Innsendte meldinger</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #eee;
+        }
+    </style>
+</head>
+<body>
+    <h1>Innsendte meldinger</h1>
+    <table>
+        <tr>
+            <th>Dato/Tid</th>
+            <th>E-post</th>
+            <th>Tittel</th>
+            <th>Tema</th>
+            <th>Melding</th>
+        </tr>
+        {% for row in submissions %}
+        <tr>
+            <td>{{ row.datetime }}</td>
+            <td>{{ row.email }}</td>
+            <td>{{ row.title }}</td>
+            <td>{{ row.theme }}</td>
+            <td>{{ row.message }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

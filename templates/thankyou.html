@@ -1,11 +1,36 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Takk!</title>
+    <title>Takk for din henvendelse</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+            background-color: #f4f4f4;
+        }
+        h1 { color: #28a745; }
+        p { font-size: 18px; margin-top: 20px; }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            font-size: 18px;
+            color: white;
+            background-color: #007BFF;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+            margin-top: 30px;
+        }
+        .btn:hover { background-color: #0056b3; }
+    </style>
 </head>
 <body>
     <h1>Takk for din henvendelse!</h1>
-    <p>Vi har mottatt meldingen med tittel: {{ title }}</p>
-    <a href="/contact">Send ny melding</a>
+    <p>Vi har mottatt meldingen din med tittelen: <strong>{{ title }}</strong></p>
+    <p>Vi vil ta kontakt så snart som mulig.</p>
+    <a class="btn" href="/contact">Send ny melding</a>
+    <br><br>
+    <a class="btn" href="/">Tilbake til startsiden</a>
 </body>
 </html>

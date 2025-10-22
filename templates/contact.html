@@ -2,25 +2,28 @@
 <html>
 <head>
     <title>Kontakt oss</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f9f9f9; }
+        input, select, textarea { width: 100%; padding: 8px; margin-top: 4px; }
+        button { padding: 10px 20px; margin-top: 10px; }
+    </style>
 </head>
 <body>
     <h1>Kontakt oss</h1>
-    <form action="/submit" method="post">
-        <label>E-post:</label><br>
-        <input type="email" name="email" required><br><br>
+    <form method="post">
+        {{ form.hidden_tag() }}
+        
+        <label>{{ form.email.label }}</label>
+        {{ form.email() }}<br><br>
 
-        <label>Tittel:</label><br>
-        <input type="text" name="title" required><br><br>
+        <label>{{ form.title.label }}</label>
+        {{ form.title() }}<br><br>
 
-        <label>Tema:</label><br>
-        <select name="theme">
-            <option>Teknisk support</option>
-            <option>Salg</option>
-            <option>Annen henvendelse</option>
-        </select><br><br>
+        <label>{{ form.theme.label }}</label>
+        {{ form.theme() }}<br><br>
 
-        <label>Melding:</label><br>
-        <textarea name="message" rows="5" required></textarea><br><br>
+        <label>{{ form.message.label }}</label>
+        {{ form.message() }}<br><br>
 
         <button type="submit">Send</button>
     </form>
