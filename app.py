@@ -24,6 +24,15 @@ class Contact(db.Model):
     date = db.Column(db.DateTime, default=datetime.now)
     status = db.Column(db.String(20), default="Åpen")  # Statusfelt
 
+class Message(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    contact_id = db.Column(db.Integer, db.ForeignKey('contact.id'), nullable=False)
+    note = db.Column(db.Text, nullable=False)
+    date = db.Column(db.DateTime, default=datetime.now)
+
+    # Relasjon til Contact
+    contact = db.relationship('Contact', backref=db.backref('messages', lazy=True))
+
 # --- WTForms skjema ---
 class ContactForm(FlaskForm):
     email = EmailField('E-post', validators=[DataRequired(), Email()])
@@ -39,6 +48,16 @@ class ContactForm(FlaskForm):
 @app.route('/')
 def home():
     return render_template('home.html')
+
+@app.route('/add_message/<int:id>', methods=['POST'])
+def add_message(id):
+    contact = Contact.query.get_or_404(id)
+    note = request.form.get('note')
+    if note:
+        new_msg = Message(contact_id=contact.id, note=note)
+        db.session.add(new_msg)
+        db.session.commit()
+    return redirect(url_for('submissions'))
 
 @app.route('/contact', methods=['GET', 'POST'])
 def contact():
