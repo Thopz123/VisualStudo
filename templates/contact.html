@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kontakt oss</title>
+</head>
+<body>
+    <h1>Kontakt oss</h1>
+    <form action="/submit" method="post">
+        <label>E-post:</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <label>Tittel:</label><br>
+        <input type="text" name="title" required><br><br>
+
+        <label>Tema:</label><br>
+        <select name="theme">
+            <option>Teknisk support</option>
+            <option>Salg</option>
+            <option>Annen henvendelse</option>
+        </select><br><br>
+
+        <label>Melding:</label><br>
+        <textarea name="message" rows="5" required></textarea><br><br>
+
+        <button type="submit">Send</button>
+    </form>
+</body>
+</html>
