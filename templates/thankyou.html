@@ -1,36 +1,65 @@
 <!DOCTYPE html>
-<html>
+<html lang="no">
 <head>
+    <meta charset="UTF-8">
     <title>Takk for din henvendelse</title>
     <style>
+        /* Generell stil */
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
             text-align: center;
-            margin: 50px;
-            background-color: #f4f4f4;
+            padding: 50px 20px;
         }
-        h1 { color: #28a745; }
-        p { font-size: 18px; margin-top: 20px; }
+
+        h1 {
+            color: #28a745;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2em;
+            margin: 15px 0;
+        }
+
+        /* Knapper */
         .btn {
             display: inline-block;
-            padding: 15px 30px;
-            font-size: 18px;
-            color: white;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            color: #fff;
             background-color: #007BFF;
             text-decoration: none;
-            border-radius: 8px;
-            transition: background-color 0.3s;
-            margin-top: 30px;
+            border-radius: 6px;
+            margin: 15px 10px 0 10px;
+            transition: background-color 0.3s, transform 0.2s;
         }
-        .btn:hover { background-color: #0056b3; }
+
+        .btn:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        /* Konteiner for innholdet */
+        .container {
+            background-color: #fff;
+            padding: 40px 30px;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
     </style>
 </head>
 <body>
-    <h1>Takk for din henvendelse!</h1>
-    <p>Vi har mottatt meldingen din med tittelen: <strong>{{ title }}</strong></p>
-    <p>Vi vil ta kontakt så snart som mulig.</p>
-    <a class="btn" href="/contact">Send ny melding</a>
-    <br><br>
-    <a class="btn" href="/">Tilbake til startsiden</a>
+    <div class="container">
+        <h1>Takk for din henvendelse!</h1>
+        <p>Vi har mottatt meldingen din med tittelen: <strong>{{ title }}</strong></p>
+        <p>Vi vil ta kontakt så snart som mulig.</p>
+        <a class="btn" href="/contact">Send ny melding</a>
+        <a class="btn" href="/">Tilbake til startsiden</a>
+    </div>
 </body>
 </html>

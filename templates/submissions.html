@@ -4,58 +4,148 @@
     <meta charset="utf-8">
     <title>Innsendte kontakter</title>
     <style>
-        table { border-collapse: collapse; width: 100%; }
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-        ul { margin: 0; padding-left: 20px; }
-        input[type="text"] { width: 70%; padding: 4px; }
-        button { padding: 4px 8px; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #007BFF;
+            margin-bottom: 30px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f0f0f0;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        input[type="text"] {
+            width: 70%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-right: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+
+        select {
+            padding: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+        }
+
+        form {
+            margin-top: 10px;
+        }
+
+        /* Små skjermer */
+        @media (max-width: 768px) {
+            table, th, td {
+                font-size: 0.9em;
+            }
+
+            input[type="text"] {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
-    <h1>Innsendte kontakter</h1>
-    <table>
-        <tr>
-            <th>Dato</th>
-            <th>E-post</th>
-            <th>Tittel</th>
-            <th>Tema</th>
-            <th>Melding</th>
-            <th>Status</th>
-        </tr>
-        {% for c in contacts %}
-        <tr>
-            <td>{{ c.date.strftime("%d.%m.%Y %H:%M") }}</td>
-            <td>{{ c.email }}</td>
-            <td>{{ c.title }}</td>
-            <td>{{ c.theme }}</td>
-            <td>{{ c.message }}</td>
-            <td>
-                <form action="{{ url_for('update_status', id=c.id) }}" method="post">
-                    <select name="status" onchange="this.form.submit()">
-                        <option value="Åpen" {% if c.status == 'Åpen' %}selected{% endif %}>Åpen</option>
-                        <option value="Behandles" {% if c.status == 'Behandles' %}selected{% endif %}>Behandles</option>
-                        <option value="Avsluttet" {% if c.status == 'Avsluttet' %}selected{% endif %}>Avsluttet</option>
-                    </select>
-                </form>
-            </td>
-        </tr>
-        <!-- Del 7: Meldingssystem -->
-        <tr>
-            <td colspan="6">
-                <strong>Meldinger:</strong>
-                <ul>
-                {% for msg in c.messages %}
-                    <li>{{ msg.date.strftime('%d.%m.%Y %H:%M') }} - {{ msg.note }}</li>
-                {% endfor %}
-                </ul>
-                <form action="{{ url_for('add_message', id=c.id) }}" method="post">
-                    <input type="text" name="note" placeholder="Ny melding..." required>
-                    <button type="submit">Legg til</button>
-                </form>
-            </td>
-        </tr>
-        {% endfor %}
-    </table>
+    <div class="container">
+        <h1>Innsendte kontakter</h1>
+        <table>
+            <tr>
+                <th>Dato</th>
+                <th>E-post</th>
+                <th>Tittel</th>
+                <th>Tema</th>
+                <th>Melding</th>
+                <th>Status</th>
+            </tr>
+            {% for c in contacts %}
+            <tr>
+                <td>{{ c.date.strftime("%d.%m.%Y %H:%M") }}</td>
+                <td>{{ c.email }}</td>
+                <td>{{ c.title }}</td>
+                <td>{{ c.theme }}</td>
+                <td>{{ c.message }}</td>
+                <td>
+                    <form action="{{ url_for('update_status', id=c.id) }}" method="post">
+                        <select name="status" onchange="this.form.submit()">
+                            <option value="Åpen" {% if c.status == 'Åpen' %}selected{% endif %}>Åpen</option>
+                            <option value="Behandles" {% if c.status == 'Behandles' %}selected{% endif %}>Behandles</option>
+                            <option value="Avsluttet" {% if c.status == 'Avsluttet' %}selected{% endif %}>Avsluttet</option>
+                        </select>
+                    </form>
+                </td>
+            </tr>
+            <!-- Meldingssystem -->
+            <tr>
+                <td colspan="6">
+                    <strong>Meldinger:</strong>
+                    <ul>
+                    {% for msg in c.messages %}
+                        <li>{{ msg.date.strftime('%d.%m.%Y %H:%M') }} - {{ msg.note }}</li>
+                    {% endfor %}
+                    </ul>
+                    <form action="{{ url_for('add_message', id=c.id) }}" method="post">
+                        <input type="text" name="note" placeholder="Ny melding..." required>
+                        <button type="submit">Legg til</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
 </body>
 </html>
-
