@@ -1,0 +1,2 @@
+2025-10-22 10:46:19.936801 | test@ga.com | testesttes | Annen henvendelse | effefefeffgrhthtrhthfdfgreergge
+2025-10-22 10:50:23.704063 | test@gmail.com | Test123æøå | Salg | Varen virker ikke
